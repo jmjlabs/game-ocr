@@ -7,30 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          version: "latest"
-
-      - name: Set up Python 3.12
-        run: uv python install 3.12
-
-      - name: Install dependencies
-        run: uv sync --all-extras
-
-      - name: Lint & Typecheck
-        run: |
-          uv run ruff check src tests
-          uv run mypy src
-
-      - name: Run unit & integration tests
-        run: uv run pytest -v
-
-      - name: Build wheel & sdist
-        run: uv build
+  ci:
+    uses: jmjlabs/.github/.github/workflows/ci-python-uv.yaml@main
+    with:
+      python-versions: '["3.12"]'
+      test-command: "uv run --all-extras pytest -v"
